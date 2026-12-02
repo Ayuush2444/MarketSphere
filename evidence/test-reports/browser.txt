@@ -1,0 +1,15 @@
+
+> e2e
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+(node:18892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\storefront.spec.ts:5:1 › desktop searches and opens a product (1.4s)
+  ok 2 tests\e2e\storefront.spec.ts:20:1 › customer checks out and pays with the local sandbox (1.3s)
+  ok 3 tests\e2e\storefront.spec.ts:45:1 › mobile navigation and validation (363ms)
+  ok 4 tests\e2e\storefront.spec.ts:54:1 › admin signs in and sees live analytics (562ms)
+
+  4 passed (4.3s)

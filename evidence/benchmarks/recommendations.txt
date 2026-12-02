@@ -1,0 +1,1 @@
+{"candidates": 1000, "runs": 100, "median_ms": 0.32079999800771475, "p95_ms": 0.689499982399866, "scope": "In-process ranking, excludes HTTP and database"}

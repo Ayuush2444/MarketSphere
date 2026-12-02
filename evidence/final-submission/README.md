@@ -1,0 +1,15 @@
+# Final submission index
+
+- [Project status and verification totals](../../PROJECT_STATUS.md)
+- [Assessment traceability](../../ASSESSMENT_TRACEABILITY_MATRIX.md)
+- [Provisional score](ASSESSMENT_SCORING_REPORT.md)
+- [API documentation](../../API_DOCUMENTATION.md)
+- [System architecture](../../ARCHITECTURE.md)
+- [Database diagram](../../DATABASE_DESIGN.md)
+- [Actual test reports and coverage](../test-reports)
+- [Screenshots](../screenshots)
+- [Browser recordings](../screen-recordings)
+- [Health and restore evidence](../api-evidence)
+- [Benchmark samples](../benchmarks)
+- [Incident reports](../../docs/assessments/assessment-15/incidents)
+- [Capstone verification](../assessment-15/capstone/README.md)
