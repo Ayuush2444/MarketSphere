@@ -1,0 +1,711 @@
+{
+  "info": {
+    "name": "MarketSphere local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:4100"
+    }
+  ],
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST /api/v1/auth/register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"name\": \"Synthetic Customer\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /api/v1/auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /api/v1/auth/refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/refresh"
+          }
+        },
+        {
+          "name": "POST /api/v1/auth/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/logout"
+          }
+        },
+        {
+          "name": "GET /api/v1/auth/me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/auth/me",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        },
+        {
+          "name": "POST /api/v1/auth/reset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/reset"
+          }
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "item": [
+        {
+          "name": "GET /api/v1/products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products"
+          }
+        },
+        {
+          "name": "GET /api/v1/products/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{id}}"
+          }
+        },
+        {
+          "name": "GET /api/v1/products/{id}/recommendations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{id}}/recommendations"
+          }
+        },
+        {
+          "name": "POST /api/v1/products/{id}/reviews",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/products/{{id}}/reviews"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/products/{id}/reviews/{user}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/products/{{id}}/reviews/{{user}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "seller",
+      "item": [
+        {
+          "name": "GET /api/v1/seller/profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/profile"
+          }
+        },
+        {
+          "name": "GET /api/v1/seller/products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/products"
+          }
+        },
+        {
+          "name": "POST /api/v1/seller/products",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/seller/products/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{id}}"
+          }
+        },
+        {
+          "name": "POST /api/v1/seller/products/{id}/variants",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{id}}/variants"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/seller/products/{id}/variants/{variant}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{id}}/variants/{{variant}}"
+          }
+        },
+        {
+          "name": "POST /api/v1/seller/feed/normalize",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/feed/normalize"
+          }
+        }
+      ]
+    },
+    {
+      "name": "addresses",
+      "item": [
+        {
+          "name": "GET /api/v1/addresses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/addresses"
+          }
+        },
+        {
+          "name": "POST /api/v1/addresses",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/addresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Home\",\n  \"recipient\": \"Synthetic Customer\",\n  \"street\": \"1 Demo Lane\",\n  \"city\": \"Example City\",\n  \"postal_code\": \"12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /api/v1/addresses/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/addresses/{{id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cart",
+      "item": [
+        {
+          "name": "GET /api/v1/cart",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/cart"
+          }
+        },
+        {
+          "name": "PUT /api/v1/cart/{variant}",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/cart/{{variant}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /api/v1/cart/{variant}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/cart/{{variant}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "item": [
+        {
+          "name": "POST /api/v1/checkout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"{{addressId}}\",\n  \"method\": \"standard\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "item": [
+        {
+          "name": "GET /api/v1/orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "GET /api/v1/orders/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{id}}"
+          }
+        },
+        {
+          "name": "POST /api/v1/orders/{id}/payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{id}}/payment",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"success\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "item": [
+        {
+          "name": "POST /api/v1/payments/webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{id}}\",\n  \"payment\": \"{{payment}}\",\n  \"outcome\": \"success\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MarketSphere-Signature",
+                "value": "{{signature}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "shipping",
+      "item": [
+        {
+          "name": "GET /api/v1/shipping/rates",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/shipping/rates"
+          }
+        },
+        {
+          "name": "POST /api/v1/shipping/webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/shipping/webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{id}}\",\n  \"tracking\": \"{{tracking}}\",\n  \"status\": \"{{status}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MarketSphere-Signature",
+                "value": "{{signature}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "shipments",
+      "item": [
+        {
+          "name": "PATCH /api/v1/shipments/{tracking}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/shipments/{{tracking}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "GET /api/v1/admin/sellers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/sellers"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/admin/sellers/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/sellers/{{id}}"
+          }
+        },
+        {
+          "name": "GET /api/v1/admin/analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/analytics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "warehouses",
+      "item": [
+        {
+          "name": "GET /api/v1/warehouses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/warehouses"
+          }
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "item": [
+        {
+          "name": "GET /api/v1/inventory",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/inventory"
+          }
+        },
+        {
+          "name": "GET /api/v1/inventory/{variant}/history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/inventory/{{variant}}/history"
+          }
+        },
+        {
+          "name": "POST /api/v1/inventory/movements",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/inventory/movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"variant_id\": \"{{variant_id}}\",\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"delta\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "coupons",
+      "item": [
+        {
+          "name": "POST /api/v1/coupons",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/coupons"
+          }
+        }
+      ]
+    },
+    {
+      "name": "returns",
+      "item": [
+        {
+          "name": "GET /api/v1/returns",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/returns"
+          }
+        },
+        {
+          "name": "POST /api/v1/returns",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/returns",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": \"{{item_id}}\",\n  \"quantity\": 1,\n  \"reason\": \"Local example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PATCH /api/v1/returns/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/returns/{{id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tickets",
+      "item": [
+        {
+          "name": "GET /api/v1/tickets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/tickets"
+          }
+        },
+        {
+          "name": "POST /api/v1/tickets",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/tickets"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/tickets/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/tickets/{{id}}"
+          }
+        },
+        {
+          "name": "GET /api/v1/tickets/{id}/notes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/tickets/{{id}}/notes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "settlements",
+      "item": [
+        {
+          "name": "GET /api/v1/settlements",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/settlements"
+          }
+        },
+        {
+          "name": "POST /api/v1/settlements",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/settlements"
+          }
+        },
+        {
+          "name": "PATCH /api/v1/settlements/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/settlements/{{id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "item": [
+        {
+          "name": "GET /api/v1/categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Local operations",
+      "item": [
+        {
+          "name": "Read captured customer email",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/account/email"
+          }
+        },
+        {
+          "name": "Read active product JPEG",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/media/{{id}}"
+          }
+        },
+        {
+          "name": "Upload a product image",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{id}}/image",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"{{base64ProductImage}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Remove a product image",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{id}}/image"
+          }
+        },
+        {
+          "name": "Reconcile stock quantities",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/inventory/reconcile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"variant_id\": \"{{variant_id}}\",\n  \"warehouse_id\": \"{{warehouse_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reconcile a successful payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{id}}/reconcile-payment"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1961 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MarketSphere API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4100"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Healthy"
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Ready"
+          },
+          "503": {
+            "description": "Database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "summary": "POST /api/v1/auth/register",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "name",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "format": "password"
+                  },
+                  "role": {
+                    "enum": [
+                      "customer",
+                      "seller"
+                    ]
+                  },
+                  "store": {
+                    "type": "string"
+                  },
+                  "business": {
+                    "type": "string"
+                  },
+                  "contact": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "POST /api/v1/auth/login",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "summary": "POST /api/v1/auth/refresh",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "summary": "POST /api/v1/auth/logout",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "summary": "GET /api/v1/auth/me",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH /api/v1/auth/me",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/reset": {
+      "post": {
+        "summary": "POST /api/v1/auth/reset",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "summary": "GET /api/v1/products",
+        "tags": [
+          "products"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}": {
+      "get": {
+        "summary": "GET /api/v1/products/{id}",
+        "tags": [
+          "products"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}/recommendations": {
+      "get": {
+        "summary": "GET /api/v1/products/{id}/recommendations",
+        "tags": [
+          "products"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}/reviews": {
+      "post": {
+        "summary": "POST /api/v1/products/{id}/reviews",
+        "tags": [
+          "products"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}/reviews/{user}": {
+      "patch": {
+        "summary": "PATCH /api/v1/products/{id}/reviews/{user}",
+        "tags": [
+          "products"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/profile": {
+      "get": {
+        "summary": "GET /api/v1/seller/profile",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/products": {
+      "get": {
+        "summary": "GET /api/v1/seller/products",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/v1/seller/products",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/products/{id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/seller/products/{id}",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/products/{id}/variants": {
+      "post": {
+        "summary": "POST /api/v1/seller/products/{id}/variants",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/products/{id}/variants/{variant}": {
+      "patch": {
+        "summary": "PATCH /api/v1/seller/products/{id}/variants/{variant}",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/feed/normalize": {
+      "post": {
+        "summary": "POST /api/v1/seller/feed/normalize",
+        "tags": [
+          "seller"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/addresses": {
+      "get": {
+        "summary": "GET /api/v1/addresses",
+        "tags": [
+          "addresses"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/v1/addresses",
+        "tags": [
+          "addresses"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "recipient",
+                  "street",
+                  "city",
+                  "postal_code"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "recipient": {
+                    "type": "string"
+                  },
+                  "street": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "postal_code": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/addresses/{id}": {
+      "delete": {
+        "summary": "DELETE /api/v1/addresses/{id}",
+        "tags": [
+          "addresses"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/cart": {
+      "get": {
+        "summary": "GET /api/v1/cart",
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/cart/{variant}": {
+      "put": {
+        "summary": "PUT /api/v1/cart/{variant}",
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "variant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "quantity"
+                ],
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 99
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/v1/cart/{variant}",
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "variant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/checkout": {
+      "post": {
+        "summary": "POST /api/v1/checkout",
+        "tags": [
+          "checkout"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "address",
+                  "method"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "method": {
+                    "enum": [
+                      "standard",
+                      "express"
+                    ]
+                  },
+                  "coupon": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "summary": "GET /api/v1/orders",
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "summary": "GET /api/v1/orders/{id}",
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/payment": {
+      "post": {
+        "summary": "POST /api/v1/orders/{id}/payment",
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "outcome"
+                ],
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "success",
+                      "failure",
+                      "cancel"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/webhook": {
+      "post": {
+        "summary": "POST /api/v1/payments/webhook",
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "signature": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "payment",
+                  "outcome"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "payment": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "success",
+                      "failure",
+                      "cancel"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shipping/rates": {
+      "get": {
+        "summary": "GET /api/v1/shipping/rates",
+        "tags": [
+          "shipping"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/shipping/webhook": {
+      "post": {
+        "summary": "POST /api/v1/shipping/webhook",
+        "tags": [
+          "shipping"
+        ],
+        "security": [
+          {
+            "signature": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "tracking",
+                  "status"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "tracking": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "status": {
+                    "enum": [
+                      "packed",
+                      "dispatched",
+                      "delivered"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shipments/{tracking}": {
+      "patch": {
+        "summary": "PATCH /api/v1/shipments/{tracking}",
+        "tags": [
+          "shipments"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tracking",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/sellers": {
+      "get": {
+        "summary": "GET /api/v1/admin/sellers",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sellers/{id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/admin/sellers/{id}",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/analytics": {
+      "get": {
+        "summary": "GET /api/v1/admin/analytics",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/warehouses": {
+      "get": {
+        "summary": "GET /api/v1/warehouses",
+        "tags": [
+          "warehouses"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/inventory": {
+      "get": {
+        "summary": "GET /api/v1/inventory",
+        "tags": [
+          "inventory"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/{variant}/history": {
+      "get": {
+        "summary": "GET /api/v1/inventory/{variant}/history",
+        "tags": [
+          "inventory"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "variant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/inventory/movements": {
+      "post": {
+        "summary": "POST /api/v1/inventory/movements",
+        "tags": [
+          "inventory"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "variant_id",
+                  "warehouse_id",
+                  "delta"
+                ],
+                "properties": {
+                  "variant_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "warehouse_id": {
+                    "type": "string"
+                  },
+                  "destination": {
+                    "type": "string"
+                  },
+                  "delta": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/coupons": {
+      "post": {
+        "summary": "POST /api/v1/coupons",
+        "tags": [
+          "coupons"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/returns": {
+      "get": {
+        "summary": "GET /api/v1/returns",
+        "tags": [
+          "returns"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/v1/returns",
+        "tags": [
+          "returns"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "item_id",
+                  "quantity",
+                  "reason"
+                ],
+                "properties": {
+                  "item_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/returns/{id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/returns/{id}",
+        "tags": [
+          "returns"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tickets": {
+      "get": {
+        "summary": "GET /api/v1/tickets",
+        "tags": [
+          "tickets"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/v1/tickets",
+        "tags": [
+          "tickets"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/tickets/{id}",
+        "tags": [
+          "tickets"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tickets/{id}/notes": {
+      "get": {
+        "summary": "GET /api/v1/tickets/{id}/notes",
+        "tags": [
+          "tickets"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/settlements": {
+      "get": {
+        "summary": "GET /api/v1/settlements",
+        "tags": [
+          "settlements"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/v1/settlements",
+        "tags": [
+          "settlements"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/{id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/settlements/{id}",
+        "tags": [
+          "settlements"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "summary": "GET /api/v1/categories",
+        "tags": [
+          "categories"
+        ],
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Client error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/email": {
+      "get": {
+        "summary": "Read captured customer email",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}": {
+      "get": {
+        "summary": "Read active product JPEG",
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/products/{id}/image": {
+      "put": {
+        "summary": "Upload a product image",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "contentEncoding": "base64",
+                    "maxLength": 220000
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove a product image",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/inventory/reconcile": {
+      "post": {
+        "summary": "Reconcile stock quantities",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          },
+          "4XX": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "variant_id",
+                  "warehouse_id"
+                ],
+                "properties": {
+                  "variant_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "warehouse_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/reconcile-payment": {
+      "post": {
+        "summary": "Reconcile a successful payment",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Successful operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "ms_session"
+      },
+      "signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-MarketSphere-Signature"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

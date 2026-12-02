@@ -1,0 +1,4 @@
+/apps/api/ @example/commerce-api
+/apps/web/ @example/storefront
+/apps/recommendation-service/ @example/catalog-intelligence
+/infrastructure/ @example/platform

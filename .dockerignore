@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/__pycache__
+.venv
+.cache
+.data
+.env
+evidence
+docs
+handbook-local.txt

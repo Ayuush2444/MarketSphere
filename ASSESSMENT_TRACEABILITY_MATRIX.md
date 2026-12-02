@@ -1,0 +1,21 @@
+# Assessment traceability
+
+Each row maps a handbook assessment to implementation and local evidence. The pasted request governs the local alternatives for collaboration, pipeline authorization and deployment.
+
+| Assessment | Source | Verification | Evidence | Status |
+| --- | --- | --- | --- | --- |
+| [01 Marketplace storefront and seller UI](docs/assessments/assessment-01/README.md) | [apps/web/app](apps/web/app) | Browser storefront, customer checkout and admin analytics; React field tests | [Recorded evidence](evidence/assessment-01/README.md) | Partial |
+| [02 Commerce backend APIs](docs/assessments/assessment-02/README.md) | [apps/api/src](apps/api/src) | Supertest lifecycle, authorization, invalid input and state conflicts | [Recorded evidence](evidence/assessment-02/README.md) | Partial |
+| [03 Commerce database model](docs/assessments/assessment-03/README.md) | [apps/api/migrations](apps/api/migrations) | Fixture, contention, replay and database inspection assertions | [Recorded evidence](evidence/assessment-03/README.md) | Partial |
+| [04 Marketplace security](docs/assessments/assessment-04/README.md) | [SECURITY.md](SECURITY.md) | Session rotation, customer order isolation, role rejection, callback rejection | [Recorded evidence](evidence/assessment-04/README.md) | Partial |
+| [05 Python pricing and feed engine](docs/assessments/assessment-05/README.md) | [apps/recommendation-service/main.py](apps/recommendation-service/main.py) | pytest pricing, invalid input, normalization and duplicate rows | [Recorded evidence](evidence/assessment-05/README.md) | Partial |
+| [06 FastAPI recommendation service](docs/assessments/assessment-06/README.md) | [apps/recommendation-service/main.py](apps/recommendation-service/main.py) | HTTPX test client and local in-process ranking benchmark | [Recorded evidence](evidence/assessment-06/README.md) | Partial |
+| [07 Inventory reservation engine](docs/assessments/assessment-07/README.md) | [apps/api/src/commerce.ts](apps/api/src/commerce.ts) | Two-client last-unit test, expiry, stock drift, payment reconciliation | [Recorded evidence](evidence/assessment-07/README.md) | Partial |
+| [08 Commerce third-party integrations](docs/assessments/assessment-08/README.md) | [apps/api/src/commerce.ts](apps/api/src/commerce.ts) | Signed payment replay and carrier callback retry tests | [Recorded evidence](evidence/assessment-08/README.md) | Partial |
+| [09 Docker marketplace environment](docs/assessments/assessment-09/README.md) | [compose.yaml](compose.yaml) | Docker infrastructure health + app startup; full-stack Compose is a separate profile | [Recorded evidence](evidence/assessment-09/README.md) | Partial |
+| [10 Git collaboration and reviews](docs/assessments/assessment-10/README.md) | [docs/collaboration/REVIEW_SIMULATION.md](docs/collaboration/REVIEW_SIMULATION.md) | Local tabletop review and templates | [Recorded evidence](evidence/assessment-10/README.md) | Partial |
+| [11 Marketplace CI/CD](docs/assessments/assessment-11/README.md) | [.github/workflows/local-equivalent.yml](.github/workflows/local-equivalent.yml) | Local build, API, Python, React and Playwright checks | [Recorded evidence](evidence/assessment-11/README.md) | Partial |
+| [12 Commerce test suite](docs/assessments/assessment-12/README.md) | [apps/api/tests/commerce.test.ts](apps/api/tests/commerce.test.ts) | Supertest, Vitest, pytest, React tests and Playwright | [Recorded evidence](evidence/assessment-12/README.md) | Partial |
+| [13 Marketplace API documentation](docs/assessments/assessment-13/README.md) | [docs/api/openapi.json](docs/api/openapi.json) | Live OpenAPI and route evidence; Postman JSON imports locally | [Recorded evidence](evidence/assessment-13/README.md) | Partial |
+| [14 Marketplace deployment](docs/assessments/assessment-14/README.md) | [docs/operations/LOCAL_RUNBOOK.md](docs/operations/LOCAL_RUNBOOK.md) | Loopback health checks; PostgreSQL backup/restore is documented | [Recorded evidence](evidence/assessment-14/README.md) | Partial |
+| [15 Marketplace incident simulation](docs/assessments/assessment-15/README.md) | [docs/assessments/assessment-15/incidents](docs/assessments/assessment-15/incidents) | Five integrated incident tests and before/after search plans | [Recorded evidence](evidence/assessment-15/README.md) | Partial |

@@ -1,0 +1,60 @@
+name: MarketSphere local-equivalent checks
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install isolated dependencies
+        run: |
+          npm ci
+          python -m venv .venv
+          .venv/bin/python -m pip --cache-dir .cache/pip install -r apps/recommendation-service/requirements.txt
+          PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/playwright" node_modules/.bin/playwright install chromium
+      - name: Start isolated local infrastructure
+        run: |
+          mkdir -p .data evidence/logs
+          python - <<'PY'
+          from pathlib import Path
+          from secrets import token_hex
+          secrets = {name: token_hex(32) for name in ("POSTGRES_PASSWORD", "PAYMENT_SECRET", "SHIPPING_SECRET", "SESSION_SECRET")}
+          source = Path(".env.example").read_text()
+          source = source.replace("replace-with-local-password", secrets["POSTGRES_PASSWORD"])
+          for name, value in secrets.items():
+              source = source.replace(f"{name}=replace-with-random-secret", f"{name}={value}")
+          Path(".env").write_text(source)
+          PY
+          docker compose up -d --wait
+          npm run migrate -w apps/api
+          npm run seed -w apps/api
+      - name: Validate source and behavior
+        run: |
+          npm run lint
+          npm run build
+          npm run test -w apps/web
+          cd apps/api
+          ../../node_modules/.bin/tsx --env-file=../../.env ../../node_modules/vitest/vitest.mjs run
+          cd ../..
+          .venv/bin/python -m pytest apps/recommendation-service
+      - name: Verify loopback application and container configuration
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          (cd apps/api && node --env-file=../../.env --import tsx src/server.ts) > evidence/logs/api.txt 2>&1 &
+          (cd apps/recommendation-service && ../../.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8100) > evidence/logs/python.txt 2>&1 &
+          (cd apps/web && ../../node_modules/.bin/next start --hostname 127.0.0.1 --port 4300) > evidence/logs/web.txt 2>&1 &
+          curl --fail --retry 25 --retry-connrefused http://127.0.0.1:4100/ready
+          curl --fail --retry 25 --retry-connrefused http://127.0.0.1:8100/health
+          curl --fail --retry 25 --retry-connrefused http://127.0.0.1:4300/gateway/categories
+          PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/playwright" npm run e2e
+          docker compose -f compose.yaml -f compose.full.yaml config --quiet
+      - name: Stop local infrastructure
+        if: always()
+        run: docker compose stop

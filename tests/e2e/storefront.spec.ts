@@ -1,0 +1,65 @@
+import {expect,test} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+
+test('desktop searches and opens a product',async({page})=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Explore the marketplace'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Studio Headphones',exact:true})).toBeVisible();
+  await expect(page.getByRole('img',{name:'Studio Headphones'})).toBeVisible();
+  await page.screenshot({path:'evidence/screenshots/storefront-desktop.png',fullPage:true});
+  await page.getByRole('searchbox',{name:'Search products'}).or(page.getByRole('textbox',{name:'Search products'})).fill('headphones');
+  await page.getByRole('textbox',{name:'Search products'}).press('Enter');
+  await expect(page.getByRole('heading',{name:/Search results/})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Studio Headphones',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Studio Headphones',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Studio Headphones'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Add to cart'})).toBeEnabled();
+  await page.screenshot({path:'evidence/screenshots/product-detail.png',fullPage:true});
+});
+test('customer checks out and pays with the local sandbox',async({page,request})=>{
+  const email=randomUUID()+'@marketsphere.test';
+  const password='Synthetic browser test password!';
+  const signedUp=await request.post('/gateway/auth/register',{data:{email,password,name:'Browser Customer'}});
+  expect(signedUp.status()).toBe(201);
+  await page.goto('/');
+  await page.getByRole('button',{name:'Sign in'}).click();
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button',{name:'Sign in',exact:true}).last().click();
+  await expect(page.getByRole('heading',{name:'Orders'})).toBeVisible();
+  await page.getByRole('button',{name:'MarketSphere',exact:true}).click();
+  await page.getByRole('button',{name:'Studio Headphones',exact:true}).click();
+  await page.getByRole('button',{name:'Add to cart'}).click();
+  await expect(page.getByRole('heading',{name:'Shopping bag'})).toBeVisible();
+  for(const [label,value] of Object.entries({Label:'Main',Recipient:'Synthetic Customer',Street:'1 Example Lane',City:'Sample Town','Postal code':'12345'})) await page.getByLabel(label,{exact:true}).fill(value);
+  await page.getByRole('button',{name:'Save address'}).click();
+  await page.getByRole('button',{name:'Place order'}).click();
+  await page.getByRole('button',{name:'Pay with sandbox'}).click();
+  await expect(page.getByRole('heading',{name:'Orders'})).toBeVisible();
+  await expect(page.getByRole('cell',{name:'paid',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:/View order #/}).click();
+  await expect(page.getByRole('heading',{name:'Shipments'})).toBeVisible();
+  await page.screenshot({path:'evidence/screenshots/customer-order.png',fullPage:true});
+});
+test('mobile navigation and validation',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.getByRole('button',{name:'Studio Headphones',exact:true})).toBeVisible();
+  await page.screenshot({path:'evidence/screenshots/storefront-mobile.png',fullPage:true});
+  await page.getByRole('button',{name:'Sign in'}).click();
+  await page.getByRole('button',{name:'Sign in',exact:true}).last().click();
+  await expect(page.getByRole('alert').last()).toBeVisible();
+});
+test('admin signs in and sees live analytics',async({page})=>{
+  const credentials=JSON.parse(await readFile('.data/demo-accounts.json','utf8'));
+  await page.goto('/');
+  await page.getByRole('button',{name:'Sign in'}).click();
+  await page.getByLabel('Email').fill('admin@marketsphere.test');
+  await page.getByLabel('Password').fill(credentials.admin);
+  await page.getByRole('button',{name:'Sign in',exact:true}).last().click();
+  await expect(page.getByRole('heading',{name:'Analytics'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Seven-day sales'})).toBeVisible();
+  await page.getByRole('button',{name:'Dismiss notification'}).click();
+  await page.screenshot({path:'evidence/screenshots/admin-analytics.png',fullPage:true});
+});
